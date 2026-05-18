@@ -1,0 +1,614 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+   
+    color: #000000;
+    background-color: #ffffff;
+}
+
+
+header {
+     font-family: 'Roboto', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #032541;
+    color: #ffffff;
+    padding: 8px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 24px; 
+    border: 1px white;
+    height: 100px;
+
+
+
+    & nav ul {
+        list-style: none;
+        display: flex;
+        gap: 20px;
+
+        & li a {
+            color: #ffffff;
+            text-decoration: underline solid;
+            font-weight: 900;
+            padding-bottom: 5px;
+        }
+    }
+}
+
+#headLogo {
+    color: #ffffff;
+    font-size: 64px; 
+    display: flex;
+    align-items: center;
+    margin-left: 124px;
+    cursor: pointer;
+}
+.selected{
+    border-bottom: 2px solid #ffffff;
+
+}
+
+
+.searching {
+
+    background-color: #032541; 
+    
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center 25%;
+    height: 342px; 
+    display: flex;
+    justify-content: center; 
+    align-items: center; 
+    padding: 0 20px; 
+}
+
+
+.searchBar {
+    display: flex;
+    width: 100%;
+    max-width: 1240px;
+    height: 69px; 
+    background-color: #ffffff;
+
+
+    & input {
+      flex-grow: 1; 
+      border: none;
+      padding: 0 30px;
+      font-size: 18px;
+      color: #000000;
+      outline: none; 
+    }
+
+    & button {
+      background-color: transparent;
+      border: none;
+      padding: 0 30px;
+      cursor: pointer;
+      font-size: 32px;
+      color: #000000;
+    }
+}
+
+.grayBG {
+    background-color: #E7E7E7; 
+    width: 100%;
+}
+.searchGrid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 40px 84px; 
+    padding-bottom: 50px;
+}
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(30px); 
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0); 
+    }
+}
+
+.categories {
+    margin-top: 37px; 
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0; 
+
+    & .category {
+        width: 1262px;
+        height: 485px;
+        margin-left: 100px; 
+        display: flex;
+        flex-direction: column;
+        
+        & .categoryHeader {
+            display: flex;
+            align-items: center;
+            gap: 30px; 
+            margin-bottom: 20px;
+
+            & h2 {
+                font-family: 'Roboto', sans-serif;
+                font-size: 28px;
+                font-weight: 700;
+                color: #032541;
+            }
+
+          
+            & .choiceButton {
+                display: flex;
+                gap: 40px; 
+                
+                
+                & button {
+                    height: 40px;
+                    padding: 0 20px; 
+                    border: 2px solid #032541; 
+                    background-color: transparent;
+                    color: #032541;
+                    font-family: 'Roboto', sans-serif;
+                    font-size: 18px; 
+                    font-weight: 400; 
+                    cursor: pointer;
+                    
+                }
+            }
+        }
+
+    & .movieList {
+            display: flex;
+            justify-content: space-between; 
+            flex-grow: 1;
+
+        & .movieCard {
+                width: 252px;
+                height: 398px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                cursor: pointer;
+                animation: apparition 1.2s ease-out forwards;
+
+                &:hover .posterContainer {
+                    transform: translate(-4px, -4px); 
+                    box-shadow: 12px 12px 15px rgba(0, 0, 0, 0.5); 
+                }
+
+                & .posterContainer {
+                    position: relative;
+                    width: 220px;
+                    height: 330px; 
+                    margin-top: 12px; 
+                    transition: all 0.3s ease; 
+                    
+                    & .moviePoster {
+                        width: 100%;
+                        height: 100%;
+                        border-radius: 0; 
+                        
+                    }
+
+                    & .voteCircle {
+                        position: absolute;
+                        bottom: -31px;
+                        right: -31px; 
+                        width: 63px;
+                        height: 63px; 
+                        background-color: #032541; 
+                        border: 2px solid #FFFFFF; 
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: #ffffff;
+                        font-family: 'Roboto', sans-serif;
+                        font-weight: 700;
+                        font-size: 16px;
+                    }
+                }
+
+                & .movieInfo {
+                    width: 190px; /*j ai volontairement changé la taille de la box par rapport au figma car quand les titres etait trop long le rating bah il caché une partie du titre*/
+                    height: 53px; 
+                    margin-top: 20px; 
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start;
+
+                    & .movieTitle {
+                        font-family: 'Roboto', sans-serif;
+                        font-size: 20px; /*reduit la taille de la police car lors de la recherche le titre ne s affichait pas enentier si il etait trop long, caché par les autrs films */
+                        font-weight: 700; 
+                        color: #032541; 
+                        white-space: normal; 
+                        overflow-wrap: break-word;
+                        width: 100%;
+                        line-height: 100%;
+                    }
+
+                    & .movieDate {
+                        font-family: 'Roboto', sans-serif;
+                        font-size: 14px; 
+                        font-weight: 400; 
+                        color: #000000;
+                        margin-top: 5px;
+                        line-height: 100%;
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+#detailsPage {
+    width: 100%;
+}
+
+.movieBanner {
+    width: 100%;
+    
+    height: 541px; 
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+}
+
+
+.movieBanner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5); 
+}
+
+.bannerContent {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 40px;
+    width: 100%;
+    max-width: 1240px; 
+    padding: 0 100px; 
+}
+
+.bannerPosterContainer {
+    width: 270px; 
+    height: 405px; 
+}
+
+#detailPoster {
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.bannerInfo {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.titleRow {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+
+.titleRow .voteCircle {
+    position: relative;
+    top: 0px; right: auto;
+    width: 63px; height: 63px;
+    background-color: #032541;
+    border: 1px solid #FFFFFF;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: bold;
+     
+     font-family: 'Roboto', sans-serif;
+                       
+            
+}
+
+.titleBlock {
+    width: 658px; 
+}
+
+#detailTitle {
+    font-family: 'Roboto', sans-serif;
+    font-size: 24px; 
+    font-weight: 700; 
+    margin-bottom: 5px;
+}
+
+#detailSubtitle {
+    font-family: 'Roboto', sans-serif;
+    font-size: 18px; 
+    font-weight: 400; 
+}
+
+.synopsisBlock {
+    width: 608px; 
+}
+
+.synopsisBlock h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+#detailSynopsis {
+    font-family: 'Roboto', sans-serif;
+    font-size: 18px; 
+    font-weight: 400; 
+    line-height: 1.4;
+}
+
+
+.castingSection {
+    width: 100%;
+    max-width: 1240px;
+    margin: 40px auto; 
+    padding: 0 100px;
+}
+
+.castingSection h2 {
+    font-family: 'Roboto', sans-serif;
+    font-size: 28px;
+    color: #032541;
+    margin-bottom: 30px;
+}
+
+.castGrid {
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: flex-start;
+    gap: 40px 40px; 
+    padding-bottom: 50px; 
+    
+}
+
+.castCard {
+    width: 220px;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+
+.castCard:hover .castImageContainer {
+    transform: translate(-4px, -4px); 
+    box-shadow: 10px 10px 5px 0px rgba(0, 0, 0, 0.5); 
+}
+
+.castImageContainer {
+    width: 220px; 
+    height: 330px; 
+    transition: all 0.3s ease;
+}
+
+.castImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.castInfo {
+    margin-top: 10px;
+}
+
+.castName {
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    color: #032541;
+}
+
+.castCharacter {
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    color: #000000;
+}
+
+
+.trailerSection {
+    width: 100%;
+    max-width: 1240px;
+    margin: 40px auto; 
+    padding: 0 100px;
+}
+
+.trailerSection h2 {
+    font-family: 'Roboto', sans-serif;
+    font-size: 28px;
+    color: #032541;
+    margin-bottom: 30px;
+}
+
+.videoContainer {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; 
+    background-color: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.videoContainer iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: none;
+}
+
+.noVideo {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    color: #ffffff;
+    font-family: 'Roboto', sans-serif;
+    font-size: 18px;
+}
+
+
+
+@media (max-width: 768px) {
+   
+    #desktopNav {
+        display: none; 
+        position: absolute; 
+        top: 100px; 
+        left: 0;
+        width: 100%;
+        background-color: #032541; 
+        z-index: 100; 
+        padding: 20px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    
+    #desktopNav.active {
+        display: block; 
+    }
+
+    
+    header nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+    #mobileMenu {
+        display: block !important; 
+        margin-right: 20px;
+    }
+    #headLogo {
+        margin-left: 20px; 
+    }
+
+
+    .categories .category {
+        width: 100%; 
+        margin-left: 0; 
+        padding: 0 20px; 
+        height: auto; 
+    }
+
+   
+    .bannerContent, .castingSection {
+        padding: 0 20px;
+    }
+
+    .categories .movieList {
+        flex-wrap: wrap; 
+        justify-content: space-evenly;  
+        gap: 40px 10px; 
+        padding-bottom: 30px; 
+
+    }
+    .searching {
+        padding: 0 20px; 
+    }
+    .searchBar {
+        width: 100%;
+    }
+
+    .movieBanner {
+        height: auto; 
+        padding: 40px 0;
+    }
+    
+    .bannerContent {
+        flex-direction: column; 
+        align-items: center;
+        text-align: center; 
+    }
+
+    .titleRow {
+        flex-direction: column;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .titleBlock, .synopsisBlock {
+        width: 100%; 
+    }
+
+    .castGrid {
+        justify-content: center; 
+    }
+}
+
+
+@media (max-width: 480px) {
+    
+    .categories .category .categoryHeader {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 15px; 
+    }
+
+
+    .categories .category .categoryHeader .choiceButton {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px; 
+        width: 100%;
+    }
+
+    
+    .categories .movieList {
+        justify-content: center; 
+       
+    }
+
+   
+    .searchBar input {
+        padding: 0 15px;
+        font-size: 16px;
+    }
+    
+    .searchBar button {
+        padding: 0 15px;
+        font-size: 24px;
+    }
+
+    .bannerPosterContainer {
+        width: 200px; 
+        height: 300px;
+    }
+    
+    #detailTitle {
+        font-size: 20px; 
+    }
+    
+    #detailSubtitle {
+        font-size: 14px;
+    }
+
+    .castingSection h2 {
+        text-align: center; 
+    }
+}
